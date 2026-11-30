@@ -53,6 +53,20 @@ h2 { margin: 25px 0 18px; }
 .progress { height: 9px; background: #e6e6e6; border-radius: 10px; margin: 15px 0; overflow: hidden; }
 .progress div { height: 100%; background: #13a466; border-radius: 10px; }
 
+.card-progress .progress { margin: 15px 0 8px; }
+.card-progress p { font-size: 12px; }
+
+/* ABOUT PAGE */
+a.logo { color: white; text-decoration: none; }
+nav a.current { color: #f5d45b; }
+.about-hero { margin-bottom: 25px; }
+.about-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 3px 12px #0000000d; margin-bottom: 20px; }
+.about-card h2 { margin: 0 0 12px; color: #075c36; }
+.about-card p { line-height: 1.8; }
+.back-home { margin-top: 10px; }
+.back-home a { color: #075c36; text-decoration: none; font-weight: bold; }
+.back-home a:hover { color: #13a466; }
+
 /* FOOTER */
 footer { background: #063b25; color: white; text-align: center; padding: 30px; margin-top: 45px; line-height: 1.8; }
 
@@ -63,3 +77,33 @@ footer { background: #063b25; color: white; text-align: center; padding: 30px; m
     .welcome { flex-direction: column; text-align: center; }
     .stats, .courses { grid-template-columns: 1fr; }
 }
+
+footer a { color: #f5d45b; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+.contact { margin: 12px 0; }
+
+/* EXPLORE BUTTON (link) */
+.welcome .btn-link { display: inline-block; margin-top: 20px; background: #f5d45b; padding: 12px 22px; border-radius: 8px; font-weight: bold; color: black; text-decoration: none; }
+.welcome .btn-link:hover { background: #ffe27a; }
+
+/* COURSES PAGE */
+.page-title { margin: 0 0 6px; font-size: 30px; color: #075c36; }
+.page-sub { color: #777; }
+#courseList .course { cursor: pointer; }
+
+/* COURSE POPUP */
+.modal { position: fixed; inset: 0; background: #0009; display: flex; justify-content: center; align-items: center; padding: 20px; z-index: 1000; }
+.modal[hidden] { display: none; }
+.modal-box { background: white; border-radius: 18px; padding: 30px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; animation: pop .25s; }
+.modal-box .course-icon { font-size: 44px; margin-bottom: 10px; }
+.modal-box h2 { margin: 0 0 10px; color: #075c36; }
+.modal-box p { line-height: 1.7; }
+.modal-box h4 { margin: 18px 0 8px; }
+.modal-box ul { padding-left: 20px; line-height: 1.8; color: #555; font-size: 14px; }
+.modal-x { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 28px; cursor: pointer; color: #777; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+.modal-actions button { padding: 12px 22px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; }
+#mCancel { background: #e8eeea; color: #243b2d; }
+#mEnroll { background: #075c36; color: white; }
+#mEnroll:hover { background: #13a466; }
+@keyframes pop { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }

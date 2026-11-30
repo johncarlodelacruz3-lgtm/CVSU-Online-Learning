@@ -7,6 +7,13 @@
     try { count = parseInt(localStorage.getItem(KEY)) || 0; } catch (e) {}
     let cur = Math.min(count, N - 1);
 
+    // Record this course as enrolled and as the most recently opened one
+    try {
+        const list = JSON.parse(localStorage.getItem("cvsu-enrolled")) || [];
+        if (!list.includes(id)) { list.push(id); localStorage.setItem("cvsu-enrolled", JSON.stringify(list)); }
+        localStorage.setItem("cvsu-last", id);
+    } catch (e) {}
+
     const $ = (x) => document.getElementById(x);
     const isDone = (i) => i < count;
     const unlocked = (i) => i <= count;

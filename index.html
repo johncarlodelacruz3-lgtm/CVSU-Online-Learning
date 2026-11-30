@@ -20,8 +20,8 @@
     <nav>
         <a href="#home">Home</a>
         <a href="#dashboard">Dashboard</a>
-        <a href="#courses">Courses</a>
-        <a href="#about">About</a>
+        <a href="courses.html">Courses</a>
+        <a href="about.html">About</a>
     </nav>
 </header>
 
@@ -33,100 +33,89 @@
         <h1>Welcome to CvSU Learn!</h1>
         <p>Your learning journey starts here.<br>
         Discover new knowledge and develop your skills.</p>
-        <button onclick="goToCourses()">Explore Courses →</button>
+        <a class="btn-link" href="courses.html">Explore Courses →</a>
     </div>
     <div class="welcome-icon">📚</div>
 </section>
-
-<!-- SEARCH -->
-<input type="text" class="search" id="search" placeholder="🔍 Search your favorite course..." oninput="searchCourses()">
 
 <!-- DASHBOARD -->
 <h2 id="dashboard">📊 Learning Dashboard</h2>
 
 <div class="stats">
-    <div class="stat"><span>📚</span><h3>05</h3><p>Enrolled Courses</p></div>
-    <div class="stat"><span>🏆</span><h3>0</h3><p>Completed Lessons</p></div>
-    <div class="stat"><span>📈</span><h3>0%</h3><p>Learning Progress</p></div>
+    <div class="stat"><span>📚</span><h3 id="statEnrolled">00</h3><p>Enrolled Courses</p></div>
+    <div class="stat"><span>🏆</span><h3 id="statLessons">0</h3><p>Completed Lessons</p></div>
+    <div class="stat"><span>📈</span><h3 id="statProgress">0%</h3><p>Learning Progress</p></div>
 </div>
 
 <!-- CONTINUE LEARNING -->
 <h2>📖 Continue Learning</h2>
 
 <div class="course">
-    <div class="course-icon">💻</div>
-    <h3>Introduction to Programming</h3>
-    <p>Lesson 4: Conditional Statements</p>
-    <div class="progress"><div style="width:0%"></div></div>
-    <p>0% Completed</p>
-    <button onclick="continueLesson()">Continue Lesson →</button>
+    <div class="course-icon" id="contIcon">💻</div>
+    <h3 id="contTitle">Computer Science</h3>
+    <p id="contLesson">Lesson 1</p>
+    <div class="progress"><div id="contBar" style="width:0%"></div></div>
+    <p id="contPct">0% Completed</p>
+    <button id="contBtn" onclick="continueLesson()">Start Lesson →</button>
 </div>
 
-<!-- COURSES -->
-<h2 id="courses">📚 Explore Courses</h2>
-
-<div class="courses" id="courseList">
-    <div class="course">
-        <div class="course-icon">💻</div>
-        <h3>Computer Science</h3>
-        <p>Learn programming and computer fundamentals.</p>
-        <button onclick="enroll('computer-science')">Enroll Now</button>
-    </div>
-    <div class="course">
-        <div class="course-icon">📐</div>
-        <h3>Mathematics</h3>
-        <p>Improve your problem-solving and mathematical skills.</p>
-        <button onclick="enroll('mathematics')">Enroll Now</button>
-    </div>
-    <div class="course">
-        <div class="course-icon">🔬</div>
-        <h3>Science</h3>
-        <p>Explore scientific concepts and discoveries.</p>
-        <button onclick="enroll('science')">Enroll Now</button>
-    </div>
-    <div class="course">
-        <div class="course-icon">📖</div>
-        <h3>General Education</h3>
-        <p>Expand your knowledge through different subjects.</p>
-        <button onclick="enroll('general-education')">Enroll Now</button>
-    </div>
-    <div class="course">
-        <div class="course-icon">🌍</div>
-        <h3>Social Sciences</h3>
-        <p>Learn about society, culture and human behavior.</p>
-        <button onclick="enroll('social-sciences')">Enroll Now</button>
-    </div>
-</div>
 </div>
 
 <!-- FOOTER -->
-<footer id="about">
+<footer id="contact">
     <h2>CvSU Learn</h2>
     <p>Online Learning Platform</p>
     <p>Learn. Grow. Succeed.</p>
+    <div class="contact">
+        <p>✉️ <a href="mailto:lesteraidan.reli@cvsu.edu.ph">lesteraidan.reli@cvsu.edu.ph</a></p>
+        <p>✉️ <a href="mailto:bryantjames.samonte@cvsu.edu.ph">bryantjames.samonte@cvsu.edu.ph</a></p>
+        <p>✉️ <a href="mailto:johncarlo.delacruz3@cvsu.edu.ph">johncarlo.delacruz3@cvsu.edu.ph</a></p>
+        <p>📞 <a href="tel:+639765518462">(+63) 9765518462</a></p>
+    </div>
     <p>© 2026 CvSU Learn | Educational Project</p>
 </footer>
 
+<script src="courses-data.js"></script>
 <script>
-function goToCourses() {
-    document.getElementById("courses").scrollIntoView({ behavior: "smooth" });
-}
-
-function searchCourses() {
-    const search = document.getElementById("search").value.toLowerCase();
-    document.querySelectorAll("#courseList .course").forEach(course => {
-        const name = course.querySelector("h3").textContent.toLowerCase();
-        course.style.display = name.includes(search) ? "block" : "none";
-    });
-}
-
-function enroll(slug) {
-    window.location.href = slug + ".html";
-}
+let continueSlug = "computer-science";
 
 function continueLesson() {
-    window.location.href = "computer-science.html";
+    window.location.href = continueSlug + ".html";
 }
+
+// SYNC DASHBOARD
+function syncDashboard() {
+    let enrolled = [], last = null;
+    try {
+        enrolled = (JSON.parse(localStorage.getItem("cvsu-enrolled")) || []).filter(s => COURSES[s]);
+        last = localStorage.getItem("cvsu-last");
+    } catch (e) {}
+
+    // dashboard stats
+    let done = 0, total = 0;
+    enrolled.forEach(s => { done += getProgress(s); total += COURSES[s].modules.length; });
+    const overall = total ? Math.round(done / total * 100) : 0;
+    document.getElementById("statEnrolled").textContent = String(enrolled.length).padStart(2, "0");
+    document.getElementById("statLessons").textContent = done;
+    document.getElementById("statProgress").textContent = overall + "%";
+
+    // continue learning card
+    continueSlug = COURSES[last] ? last : (enrolled[0] || "computer-science");
+    const c = COURSES[continueSlug], n = c.modules.length, p = getProgress(continueSlug);
+    const pct = Math.round(p / n * 100);
+    document.getElementById("contIcon").textContent = c.icon;
+    document.getElementById("contTitle").textContent = c.title;
+    document.getElementById("contLesson").textContent =
+        p >= n ? "Course completed 🎉" : "Lesson " + (p + 1) + ": " + c.modules[p].title;
+    document.getElementById("contBar").style.width = pct + "%";
+    document.getElementById("contPct").textContent = pct + "% Completed";
+    document.getElementById("contBtn").textContent =
+        p >= n ? "Review Course →" : p > 0 ? "Continue Lesson →" : "Start Lesson →";
+}
+
+syncDashboard();
+// refresh when coming back with the browser's Back button
+window.addEventListener("pageshow", syncDashboard);
 </script>
 
 </body>
