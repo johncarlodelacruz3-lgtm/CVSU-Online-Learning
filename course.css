@@ -42,6 +42,10 @@ aside { display: flex; flex-direction: column; gap: 20px; position: sticky; top:
 .content h3 { margin: 18px 0 8px; font-size: 19px; color: #075c36; }
 .content h3:first-child { margin-top: 0; }
 .content p { margin-bottom: 10px; }
+.content ul { margin: 0 0 12px 22px; }
+.content li { margin-bottom: 4px; }
+.content pre { background: #1e2a22; color: #e8f3ec; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; margin: 10px 0 14px; }
+.content pre code { background: none; padding: 0; color: inherit; }
 .content code { background: #e4ede7; padding: 2px 6px; border-radius: 5px; font-family: monospace; }
 
 /* QUIZ */
@@ -60,3 +64,19 @@ aside { display: flex; flex-direction: column; gap: 20px; position: sticky; top:
     aside { position: static; }
     .v-head { flex-direction: column; }
 }
+
+/* QUIZ INSTRUCTIONS, LOCK, AND CONFIRMATION */
+.btn:disabled { opacity: .45; cursor: not-allowed; background: #075c36; }
+.actions { gap: 10px; flex-wrap: wrap; }
+.lockbox { border: 1px solid #f0c9c9; background: #fdf6f6; }
+.relist { list-style: none; margin: 10px 0 0 0 !important; }
+.relist li { margin-bottom: 8px; }
+.linkbtn { background: none; border: none; color: #075c36; font-weight: bold; font-size: 15px; cursor: pointer; text-decoration: underline; }
+.linkbtn:hover { color: #13a466; }
+.cmodal { position: fixed; inset: 0; background: #0009; display: flex; justify-content: center; align-items: center; padding: 20px; z-index: 1000; }
+.cmodal[hidden] { display: none; }
+.cbox { background: white; border-radius: 16px; padding: 26px; max-width: 420px; width: 100%; }
+.cbox h3 { color: #075c36; margin-bottom: 10px; }
+.cbox p { line-height: 1.6; color: #444; }
+.cactions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.btn-alt { background: #e8eeea; color: #243b2d; border: none; padding: 12px 22px; border-radius: 8px; cursor: pointer; font-weight: bold; }
